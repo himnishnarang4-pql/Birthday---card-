@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>Birthday Card</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:wght@500;600&display=swap">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg-top:#34176a; --bg-bot:#14082b;
+  --pink:#e0357f; --violet:#6d2bb8;
+  --gold:#ffc83d; --gold-soft:#ffe9a8;
+  --cream:#fff7ec; --panel:rgba(14,6,32,.74);
+  --wire:#ffc83d;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*,*::before,*::after{box-sizing:border-box}
+body{
+  margin:0;min-height:100%;color:var(--cream);
+  background:radial-gradient(120% 80% at 50% 0%,var(--bg-top),var(--bg-bot)) fixed var(--bg-bot);
+  font-family:"Lora",Georgia,"Times New Roman",serif;overflow-x:hidden;
+}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+
+/* bunting */
+.bunting{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);z-index:4;margin:0;padding:0 4px;list-style:none;display:flex;justify-content:space-between;pointer-events:none}
+.bunting::before{content:"";position:absolute;left:0;right:0;top:2px;height:3px;background:var(--wire);border-radius:2px;opacity:.85}
+.bunting li{width:0;height:0;margin-top:4px;border-left:15px solid transparent;border-right:15px solid transparent;border-top:30px solid var(--c);transform-origin:50% 0;animation:sway 3s ease-in-out infinite;animation-delay:var(--d)}
+.bunting li:nth-child(even){margin-top:8px}
+@keyframes sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+
+/* balloons */
+.balloon{position:fixed;bottom:-150px;left:var(--x);width:46px;height:58px;z-index:1;pointer-events:none;border-radius:50% 50% 48% 48%;
+  background:radial-gradient(circle at 30% 28%,rgba(255,255,255,.6),var(--c) 55%);opacity:.9;animation:rise var(--t) linear infinite;animation-delay:var(--d)}
+.balloon::after{content:"";position:absolute;left:50%;top:100%;width:1.5px;height:56px;background:rgba(255,255,255,.5)}
+@keyframes rise{0%{transform:translate(0,0)}50%{transform:translate(18px,-70vh)}100%{transform:translate(-12px,-140vh)}}
+
+main{position:relative;z-index:2;max-width:560px;margin:0 auto;padding:78px 16px 36px;display:flex;flex-direction:column;gap:22px}
+
+.card{
+  position:relative;text-align:center;padding:34px 22px 30px;border-radius:18px;
+  background:linear-gradient(160deg,var(--pink) 0%,var(--violet) 100%);
+  border:3px solid var(--gold);
+  box-shadow:0 0 0 6px #2a1056,0 0 0 8px var(--gold),0 22px 50px rgba(0,0,0,.5);
+  animation:open 1.1s cubic-bezier(.2,.8,.25,1) both;
+}
+.card::before{content:"";position:absolute;inset:8px;border:1px dashed rgba(255,200,61,.6);border-radius:11px;pointer-events:none}
+@keyframes open{from{opacity:0;transform:perspective(900px) rotateX(-28deg) translateY(24px) scale(.94)}to{opacity:1;transform:none}}
+.greet{font-family:"Great Vibes",cursive;font-size:clamp(34px,10vw,52px);line-height:1.1;color:var(--gold-soft);margin:0}
+.name{
+  display:block;width:max-content;max-width:none;white-space:nowrap;font-family:"Great Vibes",cursive;line-height:1.15;
+  margin:10px auto 4px;padding:0 4px .08em;color:var(--gold);
+  background:linear-gradient(180deg,#fff2bf 0%,#ffc83d 55%,#d99410 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 3px 6px rgba(0,0,0,.4));
+}
+.name.pop{animation:pop .45s ease-out}
+.name.wrap{white-space:normal;width:auto;overflow-wrap:anywhere;line-height:1.05}
+@keyframes pop{0%{transform:scale(.9)}60%{transform:scale(1.05)}100%{transform:scale(1)}}
+.orn{color:var(--gold);letter-spacing:.7em;font-size:14px;margin:4px 0 14px;padding-left:.7em}
+.msg{margin:0 auto;max-width:30ch;font-size:clamp(16px,4.4vw,19px);line-height:1.6;color:var(--cream);overflow-wrap:anywhere;white-space:pre-line}
+
+.panel{background:var(--panel);border:1px solid rgba(255,200,61,.35);border-radius:14px;padding:16px;display:grid;gap:12px;backdrop-filter:blur(6px)}
+.panel[hidden]{display:none}
+label{display:grid;gap:6px;font-size:15px;font-weight:600;color:var(--gold-soft)}
+input,textarea{width:100%;font:inherit;font-weight:500;font-size:16px;color:#2a1a10;background:#fff8e8;border:2px solid transparent;border-radius:10px;padding:11px 12px;resize:none}
+input:focus-visible,textarea:focus-visible{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,200,61,.45)}
+.hint{margin:0;font-size:13px;color:rgba(255,247,236,.7);font-weight:500}
+
+@media (prefers-reduced-motion:reduce){
+  .card,.name.pop,.bunting li,.balloon{animation:none}
+  .balloon{bottom:12vh}
+}
+</style>
+</head>
+<body>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<ul class="bunting" id="bunting" aria-hidden="true"></ul>
+<div id="balloons" aria-hidden="true"></div>
+
+<main>
+  <section class="card" aria-live="polite">
+    <p class="greet">Happy Birthday,</p>
+    <span class="name" id="name">Pyare Dost</span>
+    <div class="orn" aria-hidden="true">✦ ✦ ✦</div>
+    <p class="msg" id="msg">Aapka din khushiyon, hansi aur dher saare tohfon se bhara ho. Janamdin mubarak!</p>
+  </section>
+
+  <section class="panel" id="panel" hidden>
+    <label>Naam
+      <input id="inName" type="text" maxlength="24" placeholder="Jaise: Riya" autocomplete="off">
+    </label>
+    <label>Chhota message
+      <textarea id="inMsg" rows="3" maxlength="120" placeholder="Apna message yahan likhein"></textarea>
+    </label>
+    <label>Customer ka link (copy karke bhejein)
+      <input id="outLink" type="text" readonly onclick="this.select()">
+    </label>
+    <p class="hint">Likhte hi card aur link badal jata hai.</p>
+  </section>
+</main>
+
+<script>
+(function(){
+  var cols=["#ff4f9a","#ffc83d","#35d0ff","#9b6bff","#5ee08a"];
+
+  /* bunting + balloons */
+  var bun=document.getElementById("bunting"),bal=document.getElementById("balloons");
+  function build(){
+    bun.innerHTML="";
+    var n=Math.max(9,Math.floor(window.innerWidth/38));
+    for(var i=0;i<n;i++){
+      var li=document.createElement("li");
+      li.style.setProperty("--c",cols[i%cols.length]);
+      li.style.setProperty("--d",(-(i*0.31)%3).toFixed(2)+"s");
+      bun.appendChild(li);
+    }
+  }
+  function balloons(){
+    var xs=[6,18,30,44,58,72,86];
+    for(var i=0;i<xs.length;i++){
+      var b=document.createElement("div");b.className="balloon";
+      b.style.setProperty("--x",xs[i]+"%");
+      b.style.setProperty("--c",cols[i%cols.length]);
+      b.style.setProperty("--t",(14+(i*2.3)%9).toFixed(1)+"s");
+      b.style.setProperty("--d",(-(i*3.1)).toFixed(1)+"s");
+      bal.appendChild(b);
+    }
+  }
+
+  /* card */
+  var nameEl=document.getElementById("name"),msgEl=document.getElementById("msg");
+  var inName=document.getElementById("inName"),inMsg=document.getElementById("inMsg");
+  var outLink=document.getElementById("outLink");
+  inMsg.value=msgEl.textContent;
+  var qs=new URLSearchParams(location.search);
+  if(qs.get("naam"))inName.value=qs.get("naam").slice(0,24);
+  if(qs.get("msg"))inMsg.value=qs.get("msg").slice(0,120);
+  if(qs.has("maker")||location.hash==="#maker")document.getElementById("panel").hidden=false;
+  function makeLink(){
+    var q=[];
+    if(inName.value.trim())q.push("naam="+encodeURIComponent(inName.value.trim()));
+    if(inMsg.value.trim())q.push("msg="+encodeURIComponent(inMsg.value.trim()));
+    outLink.value=location.href.split(/[?#]/)[0]+(q.length?"?"+q.join("&"):"");
+  }
+  function fit(){
+    var box=nameEl.parentElement;
+    var maxW=box.clientWidth-56;
+    nameEl.classList.remove("wrap");
+    var size=Math.min(130,Math.max(56,window.innerWidth*0.28));
+    nameEl.style.fontSize=size+"px";
+    while(nameEl.offsetWidth>maxW&&size>48){size-=3;nameEl.style.fontSize=size+"px";}
+    if(nameEl.offsetWidth>maxW){
+      nameEl.classList.add("wrap");size=Math.min(size,58);nameEl.style.fontSize=size+"px";
+      while(nameEl.scrollWidth>nameEl.clientWidth+1&&size>24){size-=3;nameEl.style.fontSize=size+"px";}
+    }
+  }
+  function update(){
+    nameEl.textContent=inName.value.trim()||"Pyare Dost";
+    msgEl.textContent=inMsg.value.trim()||"Janamdin mubarak!";
+    makeLink();fit();
+  }
+  inName.addEventListener("input",function(){
+    update();
+    nameEl.classList.remove("pop");void nameEl.offsetWidth;nameEl.classList.add("pop");
+  });
+  inMsg.addEventListener("input",update);
+
+  /* confetti */
+  var cv=document.getElementById("confetti"),ctx=cv.getContext("2d");
+  var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var W=0,H=0,bits=[],dpr=1;
+  function size(){
+    dpr=Math.min(window.devicePixelRatio||1,2);
+    W=window.innerWidth;H=window.innerHeight;
+    cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+    var count=Math.min(110,Math.floor(W*H/10000));
+    bits=[];
+    for(var i=0;i<count;i++)bits.push({
+      x:Math.random()*W,y:Math.random()*H,w:Math.random()*6+5,h:Math.random()*4+3,
+      v:Math.random()*1.1+0.6,a:Math.random()*6.28,s:Math.random()*0.06+0.02,
+      c:cols[i%cols.length],d:Math.random()*Math.PI
+    });
+    if(reduce)draw();
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    for(var i=0;i<bits.length;i++){
+      var b=bits[i];
+      ctx.save();ctx.translate(b.x,b.y);ctx.rotate(b.a);
+      ctx.fillStyle=b.c;ctx.globalAlpha=0.9;
+      ctx.fillRect(-b.w/2,-b.h/2,b.w,b.h*Math.abs(Math.cos(b.d))+1);
+      ctx.restore();
+    }
+  }
+  function tick(){
+    for(var i=0;i<bits.length;i++){
+      var b=bits[i];
+      b.y+=b.v;b.a+=b.s;b.d+=0.05;b.x+=Math.sin(b.a)*0.5;
+      if(b.y>H+10){b.y=-10;b.x=Math.random()*W}
+    }
+    draw();requestAnimationFrame(tick);
+  }
+
+  window.addEventListener("resize",function(){build();size();fit();});
+  build();balloons();size();update();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+  if(!reduce)requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
